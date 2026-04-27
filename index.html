@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Formatador ABNT</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #f0f0f0;
+      padding: 20px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 150px;
+      margin-bottom: 10px;
+      padding: 10px;
+    }
+
+    button {
+      padding: 10px;
+      background: #333;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    #saida {
+      background: white;
+      margin-top: 20px;
+      padding: 3cm 2cm 2cm 3cm; /* margens ABNT */
+      font-family: "Times New Roman";
+      font-size: 12pt;
+      line-height: 1.5;
+      text-align: justify;
+    }
+
+    p {
+      text-indent: 1.25cm;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Formatador de Texto - ABNT</h2>
+
+<textarea id="entrada" placeholder="Cole seu texto aqui..."></textarea>
+
+<button onclick="formatar()">Formatar em ABNT</button>
+
+<div id="saida"></div>
+
+<script>
+function formatar() {
+  let texto = document.getElementById("entrada").value;
+
+  let paragrafos = texto.split("\n");
+
+  let resultado = "";
+
+  paragrafos.forEach(p => {
+    if(p.trim() !== "") {
+      resultado += "<p>" + p + "</p>";
+    }
+  });
+
+  document.getElementById("saida").innerHTML = resultado;
+}
+</script>
+
+</body>
+</html>
